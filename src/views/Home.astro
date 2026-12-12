@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import SpineSection from '../components/SpineSection.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Results from '../components/Results.astro';
+import ReelCard from '../components/ReelCard.astro';
+import Faq from '../components/Faq.astro';
+import Visit from '../components/Visit.astro';
+import { site, type Lang } from '../data/site';
+import { t, url } from '../i18n';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const d = t(lang);
+---
+<Base lang={lang} description={d.meta.homeDesc}>
+  <section class="hero" data-bg="paper" data-hero>
+    <div class="hero__inner" data-hero-inner>
+      <div class="wrap g12 hero__wrap">
+      <h1 class="hero__title display" data-hero-title aria-label={d.hero.title}>
+        {d.hero.lines.map((l, i) => <span class={`hero__mask hero__mask--${i}`} aria-hidden="true"><span class="hero__line">{l}</span></span>)}
+        <svg class="hero__swash" viewBox="0 0 300 24" aria-hidden="true" data-hero-swash><path d="M4 16 C 70 4, 150 4, 296 12" /></svg>
+      </h1>
+      <div class="hero__info">
+        <p class="hero__lede" data-hero-rest>{d.hero.lede}</p>
+        <div class="hero__actions" data-hero-rest>
+          <a class="btn btn--solid btn--lg" href={`tel:${site.phones[0].tel}`} data-magnetic>{d.call} {site.phones[0].label}</a>
+          <a class="btn btn--lg hero__wa" href={site.whatsapp} rel="noopener">{d.whatsappLong}</a>
+        </div>
+        <p class="hero__proof small" data-hero-rest><a href={site.instagram} rel="noopener">{d.hero.trust}</a></p>
+      </div>
+      </div>
+      <div class="hero__figure" data-hero-photo>
+        <img src={url('/media/hero-cut-900.webp')} srcset={[500, 700, 900, 1100, 1378].map((w) => `${url(`/media/hero-cut-${w}.webp`)} ${w}w`).join(', ')} sizes="(min-width: 900px) min(58vw, 760px), 100vw" alt={d.hero.photoAlt} width="1378" height="1317" fetchpriority="high" decoding="sync" />
+      </div>
+    </div>
+  </section>
+
+  <SpineSection lang={lang} />
+  <HowItWorks lang={lang} />
+  <Results lang={lang} />
+
+  <section class="section screen trusted" data-bg="paper" aria-labelledby="trusted-title">
+    <div class="wrap g12">
+      <div class="trusted__head sub">
+        <h2 id="trusted-title" class="display h2" data-reveal="lines">{d.trusted.title}</h2>
+        <p class="small muted">{d.trusted.note} {d.trusted.also}</p>
+      </div>
+      <ul class="trusted__grid sub" data-reveal="fade">
+        <li><ReelCard k="dgp" label={d.trusted.dgp} lang={lang} showLikes={false} sizes="(min-width: 900px) 400px, 92vw" /></li>
+        <li><ReelCard k="acp" label={d.trusted.acp} lang={lang} showLikes={false} sizes="(min-width: 900px) 400px, 46vw" /></li>
+        <li><ReelCard k="divi" label={d.trusted.divi} lang={lang} showLikes={false} sizes="(min-width: 900px) 400px, 46vw" /></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about" class="section screen about" data-bg="linen">
+    <div class="wrap g12 about__grid">
+      <div class="about__photo" data-reveal="photo">
+        <img src={url('/media/portrait-336.webp')} alt={d.about.photoAlt} width="336" height="420" loading="lazy" decoding="async" />
+      </div>
+      <div class="about__text-col">
+        <h2 class="display h2" data-reveal="lines">{d.about.title}</h2>
+        <p class="about__text measure">{d.about.p1}</p>
+        <a class="btn btn--solid about__cta" href={`tel:${site.phones[0].tel}`}>{d.callToBook}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="first-visit section screen" data-bg="deep">
+    <div class="wrap">
+      <h2 class="display h2" data-reveal="lines">{d.first.title}</h2>
+      <ol class="first-visit__steps g12" data-reveal="fade">
+        {d.first.steps.map((s) => <li><h3 class="t-title">{s.title}</h3><p>{s.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <Faq lang={lang} />
+  <Visit lang={lang} />
+</Base>
+
+<style>
+  /* Hero: a large cut-out figure in front of a giant headline that runs behind her.
+     The headline size follows both the width and the height of the screen, and the text flows in a column,
+     so nothing is ever cut off on wide-but-short screens. */
+  .hero { --hero-fs: clamp(3.5rem, min(10.4vw, 18vh), 12rem); position: relative; height: calc(100svh - var(--header-h)); min-height: 600px; max-height: 1100px; }
+  .hero__inner { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 30%; }
+  .hero__wrap { height: 100%; grid-template-rows: auto auto; align-content: space-between; row-gap: var(--s-5); padding-block: clamp(24px, 5vh, 64px) clamp(28px, 6vh, 72px); }
+  .hero__title { position: relative; z-index: 1; font-weight: 300; font-size: var(--hero-fs); line-height: 0.9; letter-spacing: -0.035em; margin: 0; }
+  .hero__mask { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; white-space: nowrap; }
+  .hero__line { display: inline-block; }
+  .hero__mask--1 { padding-left: 0.55em; }
+  .hero__swash { position: absolute; left: 0.58em; top: 1.86em; width: 2.1em; max-width: 360px; height: auto; overflow: visible; }
+  .hero__swash path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; }
+  .hero__info { position: relative; z-index: 3; }
+  @media (min-width: 900px) { .hero__info { grid-column: 1 / span 4; } }
+  .hero__figure {
+    position: absolute; z-index: 2; right: max(0px, calc((100vw - var(--max)) / 2)); bottom: 0; height: 94%; aspect-ratio: 1378 / 1317; pointer-events: none;
+    /* she fades softly into the page instead of ending in a hard line */
+    -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 99%); mask-image: linear-gradient(to bottom, #000 68%, transparent 99%);
+  }
+  .hero__figure img { width: 100%; height: 100%; object-fit: contain; object-position: bottom right; }
+  .hero__lede { font-size: var(--step-1); line-height: 1.5; }
+  .hero__actions { margin-top: var(--s-5); display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .hero__proof { margin-top: var(--s-4); color: var(--ink-2); }
+  .hero__proof a { display: inline-flex; align-items: center; min-height: 44px; }
+  :global(html[lang='te-IN']) .hero { --hero-fs: clamp(2.4rem, min(5.4vw, 10.5vh), 5.6rem); }
+  :global(html[lang='te-IN']) .hero__mask { white-space: normal; }
+  /* Telugu keeps the English hero's indented second line, and needs taller lines for conjuncts below the base. */
+  :global(html[lang='te-IN']) .hero__mask--1 { padding-left: 0.9em; }
+  :global(html[lang='te-IN']) .hero__title { line-height: 1.3; letter-spacing: 0; }
+  :global(html[lang='te-IN']) .hero__swash { display: none; }
+  @media (min-width: 900px) and (max-width: 1200px) {
+    .hero__figure { height: 80%; right: -6vw; }
+    .hero__info { grid-column: 1 / span 4; }
+  }
+
+  /* Hero to next section (desktop, with motion): the hero holds still and recedes while the next section slides up over it like a sheet. */
+  @media (min-width: 900px) {
+    :global(.js-motion) .hero { position: sticky; top: var(--header-h); z-index: 0; }
+    :global(.js-motion main > :not(.hero)) { position: relative; z-index: 1; }
+    :global(.js-motion #conditions) {
+      background: var(--paper); border-radius: 28px 28px 0 0; box-shadow: 0 -28px 60px -32px rgba(31, 27, 22, 0.28);
+    }
+  }
+
+  .trusted__head { align-items: end; row-gap: var(--s-3); }
+  @media (min-width: 900px) {
+    .trusted__head > h2 { grid-column: 1 / span 8; }
+    .trusted__head > p { grid-column: 9 / span 4; }
+    .trusted__grid > li { grid-column: span 4; }
+  }
+  .trusted__grid { list-style: none; margin: var(--s-6) 0 0; padding: 0; row-gap: var(--s-5); }
+  .trusted__grid :global(.reel) { aspect-ratio: 4 / 5; }
+
+  .about__grid { align-items: center; row-gap: var(--s-6); }
+  @media (min-width: 900px) { .about__photo { grid-column: 1 / span 4; } .about__text-col { grid-column: 6 / span 6; } }
+  .about__photo { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); max-width: 420px; }
+  .about__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .about__text { margin-top: var(--s-5); }
+  .about__cta { margin-top: var(--s-6); }
+
+  .first-visit__steps {
+    list-style: none; margin: var(--s-7) 0 0; padding: 0;
+    row-gap: var(--s-6); counter-reset: visit;
+  }
+  .first-visit__steps li { counter-increment: visit; padding-top: var(--s-5); border-top: 1px solid rgba(247, 244, 238, 0.18); }
+  @media (min-width: 900px) { .first-visit__steps > li { grid-column: span 4; } }
+  .first-visit__steps li::before { content: counter(visit); display: block; font-family: var(--font-display); font-size: var(--step-2); line-height: 1; color: var(--accent-light); }
+  .first-visit__steps h3 { margin: var(--s-4) 0 var(--s-2); }
+  .first-visit__steps p { opacity: 0.82; max-width: 36ch; }
+
+  @media (max-width: 899px) {
+    .hero { --hero-fs: clamp(3rem, 15vw, 5.5rem); height: auto; min-height: 0; max-height: none; }
+    .hero__inner { position: relative; inset: auto; display: flex; flex-direction: column; }
+    .hero__wrap { display: contents; }
+    .hero__title { padding: var(--s-5) var(--gutter) 0; }
+    .hero__swash { display: none; }
+    .hero__figure { position: relative; right: auto; height: min(34svh, 300px); width: auto; margin: -2vw var(--gutter) 0 auto; align-self: flex-end; order: 2; }
+    .hero__info { order: 3; max-width: none; padding: var(--s-5) var(--gutter) var(--s-6); }
+    :global(html[lang='te-IN']) .hero { --hero-fs: clamp(1.9rem, 8.4vw, 3rem); }
+    /* The bottom bar already offers WhatsApp; the hero keeps one clear call button. */
+    .hero__wa { display: none; }
+    /* The strongest proof (the DGP visit) gets the full width; the other two share a row. */
+    .trusted__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-3); }
+    .trusted__grid > li { grid-column: auto; }
+    .trusted__grid > li:first-child { grid-column: 1 / -1; }
+    .trusted__grid > li:first-child :global(.reel) { aspect-ratio: 4 / 3; }
+  }
+</style>

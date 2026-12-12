@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import SpinePoster from '../components/SpinePoster.astro';
+import BookBand from '../components/BookBand.astro';
+import { conditionKeys, site, type Lang } from '../data/site';
+import { t, href } from '../i18n';
+interface Props { lang: Lang; slug: string; }
+const { lang, slug } = Astro.props;
+const d = t(lang);
+const key = conditionKeys.find((c) => c.slug === slug)!;
+const c = d.conditions[slug];
+const others = conditionKeys.filter((o) => o.slug !== slug);
+---
+<Base lang={lang} title={c.name} description={`${c.name}: ${c.feels} ${d.meta.suffix}, Hyderabad.`}>
+  <section class="cond-hero" data-bg="paper">
+    <div class="wrap g12 cond-hero__grid">
+      <div class="cond-hero__text">
+        <h1 class="display h1 cond-hero__title" data-reveal="lines">{c.name}</h1>
+        <p class="lede">{c.where}</p>
+        <div class="cond-hero__actions">
+          <a class="btn btn--solid" href={`tel:${site.phones[0].tel}`} data-magnetic>{d.callToBook}</a>
+          <a class="btn" href={site.whatsapp} rel="noopener">{d.cond.ask}</a>
+        </div>
+      </div>
+      <div class="cond-hero__photo" data-reveal="photo">
+        <Pic name={key.photo} widths={[600, 900, 1200]} sizes="(min-width: 900px) 42vw, 100vw" alt={c.alt} w={1200} h={1500} eager />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-bg="linen">
+    <div class="wrap g12 cond-body">
+      <div class="cond-body__spine">
+        {key.region !== 'none' && <SpinePoster width={150} lit={key.region} label={d.spine.posterLabel} />}
+      </div>
+      <div class="cond-body__text">
+        <h2 class="display h2" data-reveal="lines">{d.cond.feelsTitle}</h2>
+        <p class="cond-body__p">{c.feels}</p>
+        <h2 class="display h2 cond-body__h" data-reveal="lines">{d.cond.treatsTitle}</h2>
+        <p class="cond-body__p">{c.treats}</p>
+        <p class="cond-body__p muted">{d.cond.nervous} <a href={href(lang, '/how-it-works/')}>{d.cond.nervousLink}</a>.</p>
+        <div class="cond-body__actions">
+          <a class="btn btn--solid" href={`tel:${site.phones[0].tel}`}>{d.spine.cardCall}</a>
+          <a class="btn" href={site.whatsapp} rel="noopener">{d.cond.ask}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-bg="paper">
+    <div class="wrap">
+      <h2 class="display cond-more__title" data-reveal="lines">{d.cond.others}</h2>
+      <ul class="cond-more" data-reveal="fade">
+        {others.map((o) => (
+          <li><a href={href(lang, `/conditions/${o.slug}/`)} data-title={d.conditions[o.slug].name}><span>{d.conditions[o.slug].name}</span><span class="small muted">{d.conditions[o.slug].where}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <BookBand lang={lang} />
+</Base>
+
+<style>
+  .cond-hero { padding-block: var(--s-7) var(--section); }
+  .cond-hero__grid { align-items: end; row-gap: var(--s-6); }
+  @media (min-width: 900px) {
+    .cond-hero__text { grid-column: 1 / span 6; }
+    .cond-hero__photo { grid-column: 8 / span 5; }
+    .cond-body__spine { grid-column: 1 / span 4; }
+    .cond-body__text { grid-column: 6 / span 7; }
+  }
+  .cond-hero__title { max-width: 12ch; }
+  .cond-hero .lede { margin-top: var(--s-4); }
+  .cond-hero__actions { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .cond-hero__photo { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); background: var(--skin); }
+  .cond-hero__photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 899px) { .cond-hero__photo { aspect-ratio: 4 / 3; } }
+  .cond-body { row-gap: var(--s-6); }
+  .cond-body__spine { display: grid; justify-items: center; align-content: start; background: var(--card); padding: var(--s-6) 0; border-radius: var(--radius); }
+  .cond-body__spine:empty { display: none; }
+  .cond-body__h { margin-top: var(--s-7); }
+  .cond-body__p { margin-top: var(--s-4); max-width: 58ch; font-size: var(--step-1); line-height: 1.55; }
+  .cond-more__title { font-size: var(--step-3); }
+  .cond-body__actions { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .cond-more { list-style: none; margin: var(--s-6) 0 0; padding: 0; border-top: 1px solid var(--rule); }
+  .cond-more a {
+    display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-5); padding: var(--s-5) 0;
+    border-bottom: 1px solid var(--rule); text-decoration: none; font-size: var(--step-1); transition: color var(--dur-hover) var(--ease);
+  }
+  .cond-more a > span:first-child { transition: transform var(--dur-hover) var(--ease); }
+  @media (hover: hover) and (pointer: fine) { .cond-more a:hover { color: var(--spruce); } .cond-more a:hover > span:first-child { transform: translateX(var(--s-4)); } }
+  @media (max-width: 899px) {
+    .cond-hero__photo { aspect-ratio: 4 / 3; order: -1; }
+    .cond-body__spine { order: 2; }
+  }
+</style>

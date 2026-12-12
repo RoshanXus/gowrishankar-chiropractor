@@ -1,0 +1,24 @@
+---
+// The still spine: shown first, and kept when 3D is off. Regions light up spruce when a condition is chosen.
+interface Props { class?: string; width?: number; lit?: string; label?: string; }
+const { class: cls = '', width = 220, lit = '', label = 'The spine, from the neck down to the tailbone' } = Astro.props;
+const on = (r: string) => (r === lit || (lit === 'sacral' && r === 'lower') ? 'is-lit' : undefined);
+const cerv = Array.from({ length: 7 }, (_, i) => ({ y: 20 + i * 19, w: 36 + i, h: 14, rx: 5 }));
+const thor = Array.from({ length: 12 }, (_, i) => ({ y: 158 + i * 23, w: 44 + i * 2, h: 18, rx: 6 }));
+const lumb = Array.from({ length: 5 }, (_, i) => ({ y: 439 + i * 32, w: 70 + i * 2, h: 26, rx: 8 }));
+const v = (r: { y: number; w: number; h: number; rx: number }) => ({ x: 100 - r.w / 2, ...r });
+---
+<svg class={`spine-poster ${cls}`} data-spine-poster viewBox="0 0 200 650" width={width} height={width * 3.25} role="img" aria-label={label}>
+  <g data-region="neck" class={on('neck')}>{cerv.map((r) => { const b = v(r); return <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={b.rx} />; })}</g>
+  <g data-region="upper" class={on('upper')}>{thor.slice(0, 4).map((r) => { const b = v(r); return <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={b.rx} />; })}</g>
+  <g data-region="thoracic" class={on('thoracic')}>{thor.slice(4).map((r) => { const b = v(r); return <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={b.rx} />; })}</g>
+  <g data-region="lower-top" class={on('lower-top')}>{lumb.slice(0, 3).map((r) => { const b = v(r); return <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={b.rx} />; })}</g>
+  <g data-region="lower" class={on('lower')}>{lumb.slice(3).map((r) => { const b = v(r); return <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={b.rx} />; })}</g>
+  <g data-region="sacral" class={on('sacral')}><path d="M62 602 L138 602 L112 640 L88 640 Z" /></g>
+</svg>
+
+<style>
+  .spine-poster { height: auto; }
+  .spine-poster g { fill: var(--bone); transition: fill 400ms var(--ease); }
+  .spine-poster g:global(.is-lit) { fill: var(--spruce); }
+</style>

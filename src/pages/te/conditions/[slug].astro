@@ -1,0 +1,10 @@
+---
+import '../../../styles/te-fonts.css';
+import Condition from '../../../views/Condition.astro';
+import { conditionKeys } from '../../../data/site';
+export function getStaticPaths() {
+  return conditionKeys.map((c) => ({ params: { slug: c.slug } }));
+}
+const { slug } = Astro.params;
+---
+<Condition lang="te" slug={slug!} />

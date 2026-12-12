@@ -1,0 +1,194 @@
+/* Design tokens: every colour, size and duration on the site comes from here. */
+:root {
+  --paper: #f7f4ee;
+  --linen: #efe9df;
+  --card: #fdfbf7;
+  --skin: #dcc7ae;
+  --bone: #cbb79c;
+  --rule: #d8cfc2;
+  --map: #e6dccd;
+  --scrim: rgba(31, 27, 22, 0.55);
+  --backdrop: rgba(20, 17, 14, 0.82);
+  --header-h: 80px;
+  --disc: #e9dccb;
+  --ink: #1f1b16;
+  --ink-2: #3f382f;
+  --umber: #5e554a;
+  --sand: #c9b89f;
+  --spruce: #23423b;
+  --spruce-2: #2f574e;
+  --sand-bg: #e9dfd0;
+  --mist: #dce2d8;
+  /* The accent: the gold of the 3shul badge. Used rarely: the hero swash, the adjustment scene, counters, the curtain edge. */
+  --accent: #b8873a;
+  --accent-light: #d9b06a;
+  --pain: #c0694f;
+  --deep: #1c332e;
+  --page-bg: var(--paper);
+  --page-fg: var(--ink);
+
+  --font-display: 'Cormorant Variable', 'Cormorant', Georgia, serif;
+  --font-body: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+  /* Telugu: Tiro Telugu (Tiro Typeworks) for display, Anek Telugu (Ek Type) for text. Loaded only on /te/ pages. */
+  --font-te: 'Noto Serif Telugu Variable', 'Noto Serif Telugu', 'Gautami', serif;
+  --font-te-body: 'Noto Sans Telugu Variable', 'Noto Sans Telugu', 'Gautami', sans-serif;
+
+  --step--1: clamp(0.9375rem, 0.9rem + 0.1vw, 1rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --step-3: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);
+  --step-4: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 40px; --s-7: 64px; --s-8: 96px; --s-9: 144px;
+  --section: clamp(64px, 6vw + 32px, 128px);
+  --gutter: clamp(20px, 3vw, 48px);
+  --max: 1296px;
+  --radius: 2px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-press: 120ms;
+  --dur-hover: 220ms;
+  --bar-h: 84px;
+
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+  scroll-behavior: auto;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+img, svg, video, canvas { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+button { font: inherit; color: inherit; }
+a, button { touch-action: manipulation; }
+::selection { background: var(--spruce); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--spruce); outline-offset: 3px; transition: none; }
+
+h1, h2, h3 { margin: 0; font-weight: 300; }
+p { margin: 0; }
+.display { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.02em; line-height: 1.04; text-wrap: balance; }
+.h1 { font-size: var(--step-4); }
+.h2 { font-size: var(--step-3); line-height: 1.06; }
+.lede { font-size: var(--step-1); line-height: 1.5; max-width: 36ch; }
+.muted { color: var(--umber); }
+/* With motion the text colour follows the page colour, so muted text is a softer shade of it, on light or dark. */
+.js-motion main .muted { color: color-mix(in srgb, currentColor 74%, transparent); }
+.small { font-size: var(--step--1); }
+.measure { max-width: 62ch; }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* The grid: 12 columns inside the 1296px container, the same edges for every section.
+   Children span the full width on phones; components set desktop spans in their own CSS. */
+:root { --col-gap: clamp(16px, 2vw, 32px); }
+.g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+.g12 > * { grid-column: 1 / -1; min-width: 0; }
+.sub { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; column-gap: var(--col-gap); }
+.sub > * { grid-column: 1 / -1; min-width: 0; }
+
+/* Type roles: one scale, three weights (300 display, 400 text, 500 emphasis). */
+.t-title { font-family: var(--font-display); font-size: var(--step-2); font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; }
+.t-sub { font-family: var(--font-display); font-size: var(--step-1); font-weight: 400; line-height: 1.25; }
+.t-label { font-family: var(--font-body); font-size: var(--step--1); font-weight: 500; letter-spacing: 0.01em; }
+.stack-head > * + * { margin-top: var(--s-4); }
+.section { padding-block: var(--section); }
+.band { background: var(--linen); }
+
+/* One section per screen on desktop: each fills the screen under the header, content centred. */
+@media (min-width: 900px) and (min-height: 640px) {
+  .screen {
+    min-height: calc(100svh - var(--header-h)); display: flex; flex-direction: column; justify-content: center;
+    padding-block: clamp(40px, 6vh, 80px);
+  }
+}
+
+.skip {
+  position: absolute; left: var(--s-4); top: -100px; z-index: 100;
+  background: var(--ink); color: var(--paper); padding: var(--s-3) var(--s-4);
+}
+.skip:focus { top: var(--s-4); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Buttons: one shape, two weights */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 52px; padding: 0 28px; border-radius: var(--radius);
+  font-weight: 500; text-decoration: none; cursor: pointer;
+  border: 1px solid currentColor; background: transparent; color: var(--ink);
+  transition: background-color var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease),
+    transform var(--dur-press) var(--ease);
+}
+.btn--solid { background: var(--spruce); border-color: var(--spruce); color: var(--paper); }
+.btn--sm { min-height: 44px; padding: 0 var(--s-5); font-size: 0.9375rem; }
+.btn--lg { min-height: 58px; padding: 0 34px; font-size: 1.0625rem; }
+.btn:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn--solid:hover { background: var(--spruce-2); border-color: var(--spruce-2); }
+}
+
+/* Photo slots: stand in for the clinic shoot, labelled with the shot they wait for */
+.slot {
+  position: relative; background: var(--skin); color: var(--umber); overflow: hidden;
+  display: flex; align-items: flex-end; padding: var(--s-4); font-size: var(--step--1);
+}
+.slot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Reveal hooks: visible by default; JS hides them only when it is about to animate them */
+.js-motion [data-reveal="photo"] { clip-path: inset(100% 0 0 0); }
+.js-motion [data-reveal="photo"] > * { transform: scale(1.08); }
+/* SplitText line masks: room for descenders (g, y, p) so the clip never cuts letters */
+[data-reveal="lines"] > div, [data-hero-title] > div { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
+
+/* Section colours. Each section names its background; without motion it paints its own,
+   with motion the page background eases from one section's colour to the next (scripts/motion.ts). */
+[data-bg='paper'] { background: var(--paper); }
+[data-bg='linen'] { background: var(--linen); }
+[data-bg='sand'] { background: var(--sand-bg); }
+[data-bg='mist'] { background: var(--mist); }
+[data-bg='ink'] { background: var(--ink); color: var(--paper); }
+[data-bg='deep'] { background: var(--deep); color: var(--paper); }
+.js-motion main [data-bg] { background: transparent; color: inherit; }
+/* Muted text on dark sections follows the current text colour (which the wipe animates), so it reads on either colour. */
+html:not(.js-motion) [data-bg='ink'] .muted, html:not(.js-motion) [data-bg='deep'] .muted { color: inherit; opacity: 0.74; }
+/* Outline buttons take the page's text colour; on a dark page the solid button turns light so its edge still reads. */
+.js-motion main .btn:not(.btn--solid) { color: inherit; }
+html.page-dark main .btn--solid, html:not(.js-motion) :is([data-bg='ink'], [data-bg='deep']) .btn--solid { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .js-motion main .btn:not(.btn--solid):hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  html.page-dark main .btn:not(.btn--solid):hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  html.page-dark main .btn--solid:hover { background: var(--sand-bg); border-color: var(--sand-bg); } }
+html:not(.js-motion) :is([data-bg='ink'], [data-bg='deep']) .btn:not(.btn--solid) { border-color: var(--paper); color: var(--paper); }
+[data-bg='ink'] :focus-visible, [data-bg='deep'] :focus-visible { outline-color: var(--sand); }
+
+/* Telugu: its own serif, no negative tracking, looser lines for the taller script, slightly smaller display sizes. */
+html[lang='te-IN'] body { font-family: var(--font-body), var(--font-te-body); line-height: 1.7; }
+/* Headings keep the English weights (light 300 for large display); the serif's small titles stay at their own weights. */
+html[lang='te-IN'] .display, html[lang='te-IN'] .t-title, html[lang='te-IN'] .t-sub { font-family: var(--font-display), var(--font-te); letter-spacing: 0; line-height: 1.35; }
+html[lang='te-IN'] .small, html[lang='te-IN'] .t-label { font-size: 1rem; }
+html[lang='te-IN'] .h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem); }
+html[lang='te-IN'] .h2 { font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem); }
+html[lang='te-IN'] [data-reveal="lines"] > div, html[lang='te-IN'] [data-hero-title] > div { padding-bottom: 0.3em; margin-bottom: -0.3em; }

@@ -1,0 +1,118 @@
+---
+import SpinePoster from './SpinePoster.astro';
+import { conditionKeys, site, type Lang } from '../data/site';
+import { t, href } from '../i18n';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const d = t(lang);
+const items = conditionKeys.map((c) => ({ ...c, ...d.conditions[c.slug], href: href(lang, `/conditions/${c.slug}/`) }));
+const start = items.find((c) => c.region === 'lower')!;
+---
+<section id="conditions" class="section screen spine-sec" data-bg="paper" data-conditions>
+  <div class="wrap g12 spine-sec__grid">
+    <div class="spine-stage" data-spine-stage data-region="lower" data-drag-text={d.spine.hintDrag} data-gl-label={d.spine.glLabel}>
+      <SpinePoster class="spine-stage__poster" label={d.spine.posterLabel} lit="lower" />
+      <div class="spine-stage__gl" data-spine-gl></div>
+      <p class="spine-stage__hint small" data-spine-hint>{d.spine.hintTap}</p>
+    </div>
+
+    <div class="spine-sec__copy">
+      <h2 class="display h2" data-reveal="lines">{d.spine.title}</h2>
+      <p class="lede muted spine-sec__lede">{d.spine.lede}</p>
+
+      <div class="cond-list" role="group" aria-label={d.spine.group}>
+        {items.map((c) => (
+          <button class="cond-btn" type="button" data-cond-btn aria-pressed={c.region === 'lower' ? 'true' : 'false'} aria-controls="cond-card">
+            <span class="cond-btn__name">{c.name}</span>
+            <span class="cond-btn__where small muted">{c.where}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="cond-card" id="cond-card" data-cond-card aria-live="polite">
+        <p class="cond-card__name display" data-cond-name>{start.name}</p>
+        <p class="small muted" data-cond-where>{start.where}</p>
+        <p class="cond-card__feels" data-cond-feels>{start.feels}</p>
+        <div class="cond-card__actions">
+          <a class="btn btn--solid btn--sm" href={`tel:${site.phones[0].tel}`}>{d.spine.cardCall}</a>
+          <a class="cond-card__link" href={start.href} data-cond-link data-title={start.name}>{d.spine.cardLink}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="conditions-data" set:html={JSON.stringify(items.map(({ name, where, feels, region, href }) => ({ name, where, feels, region, href })))} />
+</section>
+
+<style>
+  .spine-sec__grid { align-items: center; row-gap: var(--s-6); }
+  @media (min-width: 900px) { .spine-stage { grid-column: 1 / span 5; } .spine-sec__copy { grid-column: 7 / span 6; } }
+  .spine-stage {
+    position: relative; background: transparent; height: min(calc(100svh - var(--header-h) - 120px), 740px); min-height: 500px;
+    display: grid; place-items: center; padding: var(--s-6) 0; overflow: hidden; border-radius: var(--radius);
+  }
+  .spine-stage :global(.spine-stage__poster) { width: clamp(150px, 16vw, 210px); transition: opacity 600ms var(--ease); }
+  .spine-stage__gl { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; }
+  .spine-stage__gl:active { cursor: grabbing; }
+  .spine-stage__gl:empty { pointer-events: none; }
+  .spine-stage.is-3d :global(.spine-stage__poster) { opacity: 0; }
+  .spine-stage__hint { position: absolute; left: var(--s-5); bottom: var(--s-4); color: var(--umber); }
+  .spine-sec__lede { margin-top: var(--s-4); }
+  .cond-list { margin-top: var(--s-5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-5); border-top: 1px solid var(--rule); }
+  .cond-btn {
+    all: unset; box-sizing: border-box; width: 100%; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    padding: var(--s-3) var(--s-3); border-bottom: 1px solid var(--rule); min-height: 64px;
+    transition: background-color var(--dur-hover) var(--ease);
+  }
+  .cond-btn__name { font-size: var(--step-1); line-height: 1.25; transition: transform var(--dur-hover) var(--ease); }
+  .cond-btn__where { line-height: 1.3; }
+  .cond-btn[aria-pressed='true'] { background: var(--linen); box-shadow: inset 3px 0 0 var(--spruce); }
+  .cond-btn[aria-pressed='true'] .cond-btn__name { color: var(--spruce); }
+  .cond-btn:focus-visible { outline: 2px solid var(--spruce); outline-offset: -2px; }
+  @media (hover: hover) and (pointer: fine) { .cond-btn:hover { background: var(--linen); } }
+  .cond-card { margin-top: var(--s-5); background: var(--card); padding: var(--s-5); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .cond-card__name { font-size: var(--step-2); font-weight: 400; line-height: 1.2; }
+  .cond-card.is-updating > * { animation: card-in 420ms var(--ease) both; }
+  .cond-card.is-updating > :nth-child(2) { animation-delay: 40ms; }
+  .cond-card.is-updating > :nth-child(3) { animation-delay: 80ms; }
+  @keyframes card-in { from { opacity: 0; transform: translateY(6px); } }
+  .cond-card__feels { margin-top: var(--s-3); max-width: 52ch; }
+  .cond-card__actions { margin-top: var(--s-4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+  .cond-card__link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+
+  @media (min-width: 900px) and (max-height: 800px) {
+    .spine-stage { height: calc(100svh - var(--header-h) - 96px); min-height: 440px; }
+    .cond-btn { min-height: 52px; padding-block: var(--s-2); }
+    .cond-card { padding: var(--s-4); margin-top: var(--s-4); }
+    .spine-sec__lede { display: none; }
+  }
+  /* Phones: spine, condition chips and the card form one connected panel, so tapping a chip lights the
+     spine just above it and updates the card just below. */
+  @media (max-width: 899px) {
+    .spine-sec__grid { row-gap: 0; }
+    .spine-sec__copy { display: contents; }
+    .spine-sec__copy > * { grid-column: 1 / -1; min-width: 0; }
+    .spine-sec__copy > h2 { order: 0; }
+    .spine-sec__lede { order: 1; margin: var(--s-3) 0 var(--s-5); }
+    .spine-stage { position: relative; top: 0; min-height: 0; height: min(46svh, 360px); order: 2; padding: var(--s-4) 0 var(--s-5); }
+    .spine-stage :global(.spine-stage__poster) { width: 96px; }
+    .spine-stage__hint { top: auto; bottom: var(--s-2); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 0.875rem; }
+    .cond-list {
+      order: 3; position: relative; margin: 0; border: 0; background: var(--linen); border-radius: 16px 16px 0 0;
+      display: flex; gap: var(--s-2); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--s-4); scrollbar-width: none;
+      padding: var(--s-2) var(--s-4) var(--s-4); overscroll-behavior-x: contain;
+    }
+    .cond-list::-webkit-scrollbar { display: none; }
+    .cond-btn {
+      flex: none; width: auto; min-height: 44px; padding: 0 var(--s-4); border: 1px solid var(--rule); border-radius: 999px;
+      background: var(--card); scroll-snap-align: center; justify-content: center;
+    }
+    .cond-btn__name { font-size: 0.9375rem; white-space: nowrap; }
+    .cond-btn__where { display: none; }
+    .cond-btn[aria-pressed='true'] { background: var(--spruce); border-color: var(--spruce); box-shadow: none; }
+    .cond-btn[aria-pressed='true'] .cond-btn__name { color: var(--paper); }
+    .cond-card { order: 4; margin: 0; border: 0; border-radius: 0 0 16px 16px; background: var(--linen); padding: 0 var(--s-4) var(--s-5); }
+    .cond-card__name { font-size: var(--step-1); }
+    .cond-card__feels { font-size: var(--step-0); }
+  }
+</style>

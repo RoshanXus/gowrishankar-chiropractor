@@ -1,0 +1,23 @@
+# build output and dependencies
+dist/
+node_modules/
+.astro/
+
+# local tools and editor settings
+.claude/
+.mcp.json
+.netlify/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# early design drafts (not part of the site)
+juice/
+
+# logs and env
+npm-debug.log*
+.env
+.env.*
+
+# internal notes (design blueprint, reviews), kept local
+docs/

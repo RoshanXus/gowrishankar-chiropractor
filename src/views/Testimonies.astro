@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import ReelCard from '../components/ReelCard.astro';
+import BookBand from '../components/BookBand.astro';
+import { site, resultOrder, type Lang } from '../data/site';
+import { t } from '../i18n';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const d = t(lang);
+---
+<Base lang={lang} title={d.meta.testTitle} description={d.meta.testDesc}>
+  <section class="section" data-bg="paper">
+    <div class="wrap">
+      <header class="t-head">
+        <h1 class="display h1 t-page-title" data-reveal="lines">{d.testPage.title}</h1>
+        <p class="lede muted">{d.testPage.lede}</p>
+      </header>
+      <ul class="t-videos g12" data-reveal="fade">
+        {['painToSmile', ...resultOrder].map((k) => (
+          <li><ReelCard k={k} label={k === 'painToSmile' ? d.words.video : d.results.items[k]} lang={lang} sizes="(min-width: 900px) 300px, 46vw" /></li>
+        ))}
+      </ul>
+      <p class="t-more"><a href={site.instagram} rel="noopener">{d.results.more}</a></p>
+    </div>
+  </section>
+  <BookBand lang={lang} />
+</Base>
+
+<style>
+  /* Centred title and line, then his patient videos as tall cards: four across on desktop, two on phones. */
+  .t-head { text-align: center; }
+  .t-page-title { max-width: 14ch; margin-inline: auto; }
+  .lede { margin: var(--s-4) auto 0; }
+  .t-videos { list-style: none; padding: 0; margin: var(--s-7) 0 0; row-gap: var(--col-gap); }
+  @media (min-width: 900px) { .t-videos > li { grid-column: span 3; } }
+  @media (max-width: 899px) { .t-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-3); row-gap: var(--s-3); } .t-videos > li { grid-column: auto; } }
+  .t-more { margin-top: var(--s-6); text-align: center; }
+  .t-more a { min-height: 44px; display: inline-flex; align-items: center; }
+</style>

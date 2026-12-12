@@ -1,0 +1,38 @@
+---
+import { t } from '../i18n';
+import type { Lang } from '../data/site';
+interface Props { lang: Lang; bg?: string; }
+const { lang, bg = 'paper' } = Astro.props;
+const d = t(lang);
+---
+<section id="questions" class="section screen" data-bg={bg}>
+  <div class="wrap g12 faq">
+    <h2 class="display h2" data-reveal="lines">{d.faq.title}</h2>
+    <div class="faq__list">
+      {d.faq.items.map((f, i) => (
+        <details class="faq__item" open={i === 0}>
+          <summary>
+            <span>{f.q}</span>
+            <svg class="faq__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8 H14 M8 2 V14" /></svg>
+          </summary>
+          <p class="muted measure">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { row-gap: var(--s-6); }
+  @media (min-width: 900px) { .faq > h2 { grid-column: 1 / span 4; } .faq__list { grid-column: 6 / span 7; } }
+  .faq__list { border-top: 1px solid var(--rule); }
+  .faq__item { border-bottom: 1px solid var(--rule); }
+  .faq__item summary {
+    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s-5);
+    padding: var(--s-5) 0; font-size: var(--step-1); min-height: 44px;
+  }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__icon { flex: none; transition: transform var(--dur-hover) var(--ease); }
+  .faq__item[open] .faq__icon { transform: rotate(45deg); }
+  .faq__item p { padding-bottom: var(--s-5); }
+</style>

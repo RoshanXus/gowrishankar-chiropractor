@@ -1,0 +1,48 @@
+---
+// "From pain to relief": his own patient videos, scrolling sideways (pinned on desktop, swipe on phones).
+import ReelCard from './ReelCard.astro';
+import { site, resultOrder, type Lang } from '../data/site';
+import { t } from '../i18n';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const d = t(lang);
+---
+<section id="results" class="results" data-bg="mist" data-rail>
+  <div class="results__pin" data-rail-pin>
+  <div class="results__sticky">
+  <div class="wrap results__head">
+    <h2 class="display h2" data-reveal="lines">{d.results.title}</h2>
+    <p class="results__sub muted">{d.results.note}</p>
+  </div>
+  <ul class="results__track" data-rail-track>
+    {resultOrder.map((k) => (
+      <li class="results__item"><ReelCard k={k} label={d.results.items[k]} lang={lang} /></li>
+    ))}
+  </ul>
+  <p class="results__more"><a href={site.instagram} rel="noopener">{d.results.more}</a></p>
+  </div>
+  </div>
+</section>
+
+<style>
+  .results { padding-block: var(--section) var(--s-6); overflow-x: clip; }
+  @media (min-width: 900px) {
+    :global(.js-motion) .results__sticky { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); display: flex; flex-direction: column; justify-content: center; padding-top: var(--s-5); }
+  }
+  .results__head { text-align: center; margin-bottom: var(--s-6); }
+  .results__head > h2 { margin-inline: auto; }
+  .results__sub { margin-top: var(--s-3); }
+  .results__more { text-align: center; margin-top: var(--s-5); }
+  .results__more a { min-height: 44px; display: inline-flex; align-items: center; }
+  .results__track {
+    list-style: none; margin: 0; display: flex; gap: var(--s-4);
+    --rail-edge: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+    padding: 0 var(--rail-edge); scroll-padding-inline: var(--rail-edge);
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .results__track::-webkit-scrollbar { display: none; }
+  /* Cards size by the screen's width and its height, so the scene always fits one screen. */
+  .results__item { flex: 0 0 clamp(180px, min(22vw, calc((100svh - var(--header-h) - 340px) * 0.5625)), 290px); scroll-snap-align: start; }
+  @media (min-width: 900px) { :global(.js-motion) .results__track { overflow: visible; scroll-snap-type: none; } }
+  @media (max-width: 899px) { .results__item { flex-basis: 62vw; } }
+</style>

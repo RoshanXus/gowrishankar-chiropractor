@@ -1,0 +1,246 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/cormorant/wght.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import cormorantUrl from '@fontsource-variable/cormorant/files/cormorant-latin-wght-normal.woff2?url';
+import instrumentUrl from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import teSerifUrl from '@fontsource-variable/noto-serif-telugu/files/noto-serif-telugu-telugu-wght-normal.woff2?url';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { site, type Lang } from '../data/site';
+import { t, href, counterpart, url } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description: string;
+  image?: string;
+}
+const { lang, title, description, image = '/og.jpg' } = Astro.props;
+const d = t(lang);
+const fullTitle = title ? `${title} | ${d.meta.suffix}` : d.meta.homeTitle;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+const other = counterpart(path);
+const enPath = lang === 'en' ? path : other.path;
+const tePath = lang === 'te' ? path : other.path;
+const nav = [
+  { href: href(lang, '/') + '#conditions', label: d.nav.conditions },
+  { href: href(lang, '/how-it-works/'), label: d.nav.how },
+  { href: href(lang, '/testimonies/'), label: d.nav.testimonies },
+  { href: href(lang, '/') + '#visit', label: d.nav.visit },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  name: '3shul Chiropractor',
+  alternateName: `Chiropractor ${t('en').name}`,
+  url: new URL(url('/'), Astro.site).href,
+  logo: new URL(url('/brand/3shul-badge-512.png'), Astro.site).href,
+  image: new URL(url(image), Astro.site).href,
+  telephone: site.phones.map((p) => p.tel),
+  address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressRegion: 'Telangana', addressCountry: 'IN' },
+  sameAs: [site.instagram, site.youtube],
+  medicalSpecialty: 'Chiropractic',
+  availableLanguage: ['English', 'Telugu'],
+};
+---
+<!doctype html>
+<html lang={d.htmlLang} transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#f7f4ee" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {import.meta.env.PUBLIC_NOINDEX === 'true' && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en-IN" href={new URL(enPath, Astro.site)} />
+    <link rel="alternate" hreflang="te-IN" href={new URL(tePath, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(enPath, Astro.site)} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={url('/favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="preload" href={cormorantUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={instrumentUrl} as="font" type="font/woff2" crossorigin />
+    {lang === 'te' && <link rel="preload" href={teSerifUrl} as="font" type="font/woff2" crossorigin />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="3shul Chiropractor" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(url(image), Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={d.ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{d.skip}</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a href={href(lang, '/')} class="site-header__home" data-title={d.name}><Logo lang={lang} /></a>
+        <nav class="site-nav" aria-label={d.menu}>
+          {nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+        <a class="lang-switch" href={other.path} hreflang={other.lang === 'te' ? 'te' : 'en'} lang={other.lang} title={d.switchTo.title} data-title={d.switchTo.label}>{d.switchTo.label}</a>
+        <a class="btn btn--solid site-header__call" href={`tel:${site.phones[0].tel}`} data-magnetic>{d.callToBook}</a>
+        <details class="menu" data-menu>
+          <summary class="menu__btn" aria-label={d.menu}>
+            <svg class="menu__open" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h16M3 14h16" /></svg>
+            <svg class="menu__close" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5 L17 17 M17 5 L5 17" /></svg>
+          </summary>
+          <nav class="menu__panel" aria-label={d.menu}>
+            {nav.map((n) => <a href={n.href} class="display">{n.label}</a>)}
+            <a href={other.path} lang={other.lang} class="menu__lang">{d.switchTo.label}</a>
+            <a class="btn btn--solid btn--lg menu__call" href={`tel:${site.phones[0].tel}`}>{d.callToBook}</a>
+            <p class="menu__phones">{site.phones.map((p) => <a href={`tel:${p.tel}`}>{p.label}</a>)}</p>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <div class="bg-wash" aria-hidden="true" data-bg-wash></div>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer" data-bg="paper">
+      <div class="wrap g12 site-footer__inner">
+        <div class="site-footer__brand">
+          <Logo size={56} lang={lang} lazy />
+          <p class="small muted measure">{d.footer.disclaimer}</p>
+        </div>
+        <div class="site-footer__cols">
+          <div>
+            <p class="small muted">{d.footer.callOr}</p>
+            {site.phones.map((p) => <p><a href={`tel:${p.tel}`}>{p.label}</a></p>)}
+          </div>
+          <div>
+            <p class="small muted">{d.footer.follow}</p>
+            <p><a href={site.instagram} rel="noopener">Instagram</a></p>
+            <p><a href={site.youtube} rel="noopener">YouTube</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap site-footer__base small muted">
+        <p>© {new Date().getFullYear()} {d.footer.rights}</p>
+        <p>{d.footer.credits}</p>
+      </div>
+    </footer>
+
+    <nav class="contact-bar" aria-label={d.callToBook}>
+      <a class="btn btn--solid" href={`tel:${site.phones[0].tel}`}>{d.call}</a>
+      <a class="btn" href={site.whatsapp} rel="noopener">{d.whatsapp}</a>
+      <a class="btn" href={site.mapsUrl} rel="noopener">{d.directions}</a>
+    </nav>
+
+    <dialog class="reel-dialog" data-reel-dialog aria-label={d.results.play}>
+      <button class="reel-dialog__close" type="button" data-reel-close aria-label={d.close}>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16" /></svg>
+      </button>
+      <div class="reel-dialog__frame" data-reel-frame></div>
+      <a class="btn btn--solid reel-dialog__call" href={`tel:${site.phones[0].tel}`}>{d.callToBook}</a>
+    </dialog>
+
+    <div id="curtain" class="curtain" hidden transition:persist="curtain" aria-hidden="true" data-home={d.name}>
+      <span class="curtain__title display" data-curtain-title>{d.name}</span>
+    </div>
+
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .site-header {
+    position: sticky; top: 0; z-index: 40; background: var(--page-bg); color: var(--page-fg);
+    border-bottom: 1px solid transparent; transition: border-color var(--dur-hover) var(--ease), transform 380ms var(--ease);
+  }
+  @media (max-width: 899px) { html.hdr-hidden .site-header { transform: translateY(-100%); } }
+  .site-header.is-scrolled { border-bottom-color: color-mix(in srgb, var(--page-fg) 14%, transparent); }
+  .site-header__inner { display: flex; align-items: center; gap: var(--s-6); min-height: 80px; }
+  .site-header__home { text-decoration: none; margin-right: auto; color: inherit; }
+  .site-nav { display: flex; gap: var(--s-6); font-size: 0.9375rem; }
+  .site-nav a { text-decoration: none; padding-block: var(--s-3); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--dur-hover) var(--ease); }
+  .site-nav a[aria-current='page'], .site-nav a:hover { background-size: 100% 1px; }
+  .lang-switch {
+    font-size: 0.9375rem; text-decoration: none; padding: var(--s-2) var(--s-3); min-height: 44px; display: inline-flex; align-items: center;
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: var(--radius);
+  }
+  .menu { display: none; position: relative; }
+  .menu__btn { list-style: none; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; }
+  .menu__btn::-webkit-details-marker { display: none; }
+  .menu__panel {
+    position: fixed; inset: 68px 0 0; background: var(--paper); color: var(--ink); padding: var(--s-7) var(--gutter);
+    display: flex; flex-direction: column; gap: var(--s-5); z-index: 39; overflow-y: auto;
+  }
+  .menu__panel a.display { font-size: 2.5rem; text-decoration: none; }
+  .menu__lang { align-self: flex-start; font-size: 1.125rem; }
+  .menu__panel .menu__phones { display: flex; flex-direction: column; gap: var(--s-1); font-size: 1.125rem; }
+  .menu__phones a { min-height: 44px; display: inline-flex; align-items: center; }
+  .menu__call { align-self: flex-start; margin-top: var(--s-3); }
+  /* A closed <details> keeps its content laid out (just hidden), so the fixed panel could widen the page: take it out entirely. */
+  .menu:not([open]) .menu__panel { display: none; }
+  .menu__close { display: none; }
+  .menu[open] .menu__close { display: block; }
+  .menu[open] .menu__open { display: none; }
+  .site-header .btn--solid { color: var(--paper); }
+
+  @media (max-width: 1100px) { .site-nav { gap: var(--s-5); } .site-header__inner { gap: var(--s-5); } }
+  @media (max-width: 960px) {
+    .site-nav, .site-header__call { display: none; }
+    .menu { display: block; }
+    .site-header__inner { min-height: 68px; gap: var(--s-3); }
+  }
+  @media (max-width: 420px) { .lang-switch { display: none; } }
+
+  .site-footer { border-top: 1px solid var(--rule); padding-block: var(--s-7) var(--s-5); position: relative; }
+  .site-footer__inner { row-gap: var(--s-6); }
+  @media (min-width: 900px) { .site-footer__brand { grid-column: 1 / span 5; } .site-footer__cols { grid-column: 9 / span 4; } }
+  .site-footer__brand { display: flex; flex-direction: column; gap: var(--s-5); }
+  .site-footer__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col-gap); }
+  .site-footer__cols p { line-height: 1.6; }
+  .site-footer__cols a { min-height: 44px; display: inline-flex; align-items: center; }
+  .site-footer__base { margin-top: var(--s-7); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); }
+
+  .contact-bar { display: none; }
+  @media (max-width: 767px) {
+    body { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); }
+    .contact-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: flex; gap: var(--s-2);
+      padding: var(--s-2) var(--s-3) calc(var(--s-2) + env(safe-area-inset-bottom)); background: var(--linen); color: var(--ink);
+      border-top: 1px solid var(--rule);
+    }
+    .contact-bar .btn { flex: 1; min-height: 52px; padding: 0 var(--s-2); font-size: 0.9375rem; }
+    html[lang='te-IN'] .contact-bar .btn { font-size: 0.875rem; white-space: nowrap; }
+    .contact-bar .btn--solid { flex: 1.3; }
+  }
+
+  /* The close button, the video and the call button stack inside the screen on every phone height. */
+  .reel-dialog {
+    padding: 0; border: 0; background: transparent; width: min(420px, 92vw); max-height: calc(100svh - 24px); overflow: visible;
+  }
+  .reel-dialog[open] { display: flex; flex-direction: column; }
+  .reel-dialog::backdrop { background: var(--backdrop); }
+  .reel-dialog__call { width: 100%; margin-top: var(--s-3); flex: none; background: var(--paper); border-color: var(--paper); color: var(--ink); }
+  .reel-dialog__frame { --frame-max: calc(100svh - 24px - 48px - 52px - 2 * var(--s-3)); width: 100%; aspect-ratio: 9 / 16; max-height: var(--frame-max); background: var(--ink); border-radius: var(--radius); overflow: hidden; }
+  .reel-dialog__frame[data-kind='ig'] { aspect-ratio: auto; height: min(var(--frame-max), 780px); }
+  .reel-dialog__frame iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--paper); }
+  .reel-dialog__close {
+    align-self: flex-end; flex: none; margin-bottom: var(--s-3); width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+    background: var(--paper); color: var(--ink); display: grid; place-items: center;
+  }
+
+  .bg-wash { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0; will-change: opacity; }
+  .curtain {
+    position: fixed; inset: 0; z-index: 90; background: var(--linen); color: var(--ink);
+    display: grid; place-items: center; transform: translateY(100%); border-top: 2px solid var(--accent);
+  }
+  .curtain[hidden] { display: none; }
+  .curtain__title { font-size: var(--step-3); padding: 0 var(--gutter); text-align: center; }
+</style>

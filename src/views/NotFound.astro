@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import SpinePoster from '../components/SpinePoster.astro';
+import { site, type Lang } from '../data/site';
+import { t, href } from '../i18n';
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const d = t(lang);
+const other = t(lang === 'en' ? 'te' : 'en');
+---
+<Base lang={lang} title={d.meta.nfTitle} description={d.nf.lede}>
+  <section class="section" data-bg="paper">
+    <div class="wrap nf">
+      <SpinePoster width={90} label={d.spine.posterLabel} />
+      <div>
+        <h1 class="display h1">{d.nf.title}</h1>
+        <p class="lede muted">{d.nf.lede}</p>
+        <p class="nf__other muted" lang={other.lang}>{other.nf.lede}</p>
+        <div class="nf__actions">
+          <a class="btn btn--solid" href={href(lang, '/')}>{d.nf.home}</a>
+          <a class="btn" href={`tel:${site.phones[0].tel}`}>{d.call} {site.phones[0].label}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { display: flex; gap: var(--s-7); align-items: center; min-height: 60vh; }
+  .nf h1 { max-width: 14ch; }
+  .lede, .nf__other { margin-top: var(--s-4); }
+  .nf__actions { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  @media (max-width: 899px) { .nf { flex-direction: column; align-items: flex-start; } }
+</style>

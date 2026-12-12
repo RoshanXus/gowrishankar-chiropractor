@@ -1,0 +1,19 @@
+/* Telugu faces, imported only by the /te/ pages, Telugu letters only (Latin stays Cormorant / Instrument Sans).
+   Noto Serif Telugu (variable) pairs with Cormorant: light 300 strokes for the large headings, as in English.
+   Noto Sans Telugu (variable) is its companion for running text: open counters, clear conjuncts at 16-17px. */
+@font-face {
+  font-family: 'Noto Serif Telugu Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../../node_modules/@fontsource-variable/noto-serif-telugu/files/noto-serif-telugu-telugu-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: 'Noto Sans Telugu Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../../node_modules/@fontsource-variable/noto-sans-telugu/files/noto-sans-telugu-telugu-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+1CDA, U+1CF2, U+200C-200D, U+25CC;
+}
